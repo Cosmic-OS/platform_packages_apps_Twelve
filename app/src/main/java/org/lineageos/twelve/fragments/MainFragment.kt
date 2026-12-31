@@ -39,6 +39,7 @@ import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.lineageos.twelve.R
+import org.lineageos.twelve.cosmic.MusicParts
 import org.lineageos.twelve.SettingsActivity
 import org.lineageos.twelve.ext.getViewProperty
 import org.lineageos.twelve.ext.isLandscape
@@ -190,12 +191,10 @@ class MainFragment : Fragment(R.layout.fragment_main) {
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
 
-            v.updatePadding(
-                insets,
-                start = resources.configuration.isLandscape,
-                top = resources.configuration.isLandscape,
-                bottom = true,
-            )
+            when (resources.configuration.isLandscape) {
+                true -> v.updatePadding(insets, start = true, top = true, bottom = true)
+                false -> MusicParts.float(v, insets, 8)
+            }
 
             windowInsets
         }

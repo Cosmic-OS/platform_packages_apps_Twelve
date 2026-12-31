@@ -6,7 +6,12 @@
 package org.lineageos.twelve.ui.views
 
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
+import androidx.annotation.ColorInt
 import androidx.annotation.DrawableRes
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.forEach
@@ -26,6 +31,8 @@ class SortingChip @JvmOverloads constructor(
     private var sortingRule: SortingRule? = null
 
     private var onSortingRuleSelected: ((SortingRule) -> Unit)? = null
+
+    private var contentColor: ColorStateList? = null
 
     private val popupMenu = PopupMenu(context, this).apply {
         setForceShowIcon(true)
@@ -61,6 +68,34 @@ class SortingChip @JvmOverloads constructor(
         setOnClickListener {
             openPopupMenu()
         }
+    }
+
+    private var pane: Drawable? = null
+
+    /** Stands on [pane], as a chip paints its own background and takes no other. */
+    fun setPane(pane: Drawable) {
+        this.pane?.callback = null
+        this.pane = pane.also { it.callback = this }
+        chipBackgroundColor = ColorStateList.valueOf(Color.TRANSPARENT)
+        invalidate()
+    }
+
+    override fun verifyDrawable(who: Drawable) = who === pane || super.verifyDrawable(who)
+
+    override fun draw(canvas: Canvas) {
+        pane?.let {
+            it.setBounds(0, 0, width, height)
+            it.draw(canvas)
+        }
+        super.draw(canvas)
+    }
+
+    /** Text and signs in [ink], also those that come later. */
+    fun setInk(@ColorInt ink: Int) {
+        contentColor = ColorStateList.valueOf(ink)
+        setTextColor(ink)
+        chipIconTint = contentColor
+        closeIconTint = contentColor
     }
 
     fun setSortingStrategies(sortingStrategies: SortedMap<SortingStrategy, Int>) {
@@ -120,7 +155,7 @@ class SortingChip @JvmOverloads constructor(
     private fun setChipIcon(@DrawableRes icon: Int) {
         setChipIconResource(icon)
         isChipIconVisible = true
-        chipIconTint = MaterialColors.getColorStateListOrNull(
+        chipIconTint = contentColor ?: MaterialColors.getColorStateListOrNull(
             context,
             com.google.android.material.R.attr.colorOnPrimaryContainer
         )

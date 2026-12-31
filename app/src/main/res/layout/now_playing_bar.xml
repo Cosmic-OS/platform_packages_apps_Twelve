@@ -10,15 +10,16 @@
     android:layout_height="match_parent"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="16dp"
-    android:paddingVertical="16dp">
+    android:paddingHorizontal="10dp"
+    android:paddingVertical="10dp">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/thumbnailMaterialCardView"
         style="?attr/materialCardViewFilledStyle"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        app:cardBackgroundColor="?attr/colorSecondaryContainer">
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        app:cardBackgroundColor="?attr/colorSecondaryContainer"
+        app:cardCornerRadius="22dp">
 
         <ImageView
             android:id="@+id/thumbnailImageView"
@@ -61,6 +62,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
+            android:visibility="gone"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurface"
             tools:text="Sweet Revenge" />

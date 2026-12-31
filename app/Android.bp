@@ -14,7 +14,8 @@ android_app {
     resource_dirs: ["src/main/res"],
     manifest: "src/main/AndroidManifest.xml",
 
-    sdk_version: "37",
+    sdk_version: "system_current",
+    target_sdk_version: "37",
     product_specific: true,
 
     aaptflags: [
@@ -79,8 +80,10 @@ android_app {
         "androidx.sqlite_sqlite",
         "androidx.sqlite_sqlite-framework",
         "androidx.viewpager2_viewpager2",
+        "com.google.android.material_material",
+        "cosmiclib",
+        "cosmicpageslib",
         "Twelve_com.github.bogerchan_Nier-Visualizer",
-        "Twelve_com.google.android.material_material",
         "Twelve_com.squareup.okhttp3_okhttp",
         "Twelve_io.coil-kt.coil3_coil",
         "Twelve_io.coil-kt.coil3_coil-android",

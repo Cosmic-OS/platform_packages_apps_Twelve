@@ -12,6 +12,7 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import com.google.android.material.color.DynamicColors
 import kotlinx.coroutines.MainScope
+import org.lineageos.twelve.cosmic.MusicLook
 import org.lineageos.twelve.database.TwelveDatabase
 import org.lineageos.twelve.repositories.MediaRepository
 import org.lineageos.twelve.repositories.OutputConfigurationRepository
@@ -37,6 +38,9 @@ class TwelveApplication : Application(), SingletonImageLoader.Factory {
 
         // Observe dynamic colors changes
         DynamicColors.applyToActivitiesIfAvailable(this)
+
+        // The theme of the phone
+        MusicLook.install(this)
     }
 
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(this)

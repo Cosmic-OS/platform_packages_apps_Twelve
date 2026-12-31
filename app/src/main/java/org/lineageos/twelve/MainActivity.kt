@@ -17,6 +17,7 @@ import androidx.core.util.Consumer
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.marginBottom
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
+import org.lineageos.twelve.cosmic.MusicParts
 import org.lineageos.twelve.ext.navigateSafe
 import org.lineageos.twelve.ext.slideDown
 import org.lineageos.twelve.ext.slideUp
@@ -78,18 +80,10 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
             val insets = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
-            val systemBarsInsets = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-            )
 
-            nowPlayingBar.setContentPadding(
-                insets.left,
-                0,
-                insets.right,
-                systemBarsInsets.bottom,
-            )
+            MusicParts.float(nowPlayingBar, insets, 8)
 
-            // This translates to bottom padding + now playing bar height
+            // This translates to bottom padding + now playing bar height and the room below it
             WindowInsetsCompat.Builder(windowInsets)
                 .setInsets(
                     WindowInsetsCompat.Type.systemBars(),
@@ -98,7 +92,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
                         insets.top,
                         insets.right,
                         when (nowPlayingBar.isVisible) {
-                            true -> nowPlayingBar.measuredHeight
+                            true -> nowPlayingBar.measuredHeight + nowPlayingBar.marginBottom
                             false -> insets.bottom
                         }
                     )
